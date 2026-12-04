@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Installation instructions for Codex, Gemini CLI, Deep Code (DeepSeek), Claude Code, and Claude app chat, using the shared `~/.agents/skills/` location where supported.
+- `scripts/package-skill.sh` builds `dist/switch-homebrew.zip` with the `switch-homebrew/` top-level folder that Claude app chat requires, and validates the `SKILL.md` frontmatter.
+
+### Changed
+
+- Codex installs now go to `~/.agents/skills/`, the user skill location in current Codex documentation, instead of `~/.codex/skills/`.
+- The build environment guide tells the agent not to set up or verify anything when it runs outside the user's computer, such as in a chat app's cloud sandbox, and to guide the user instead.
+
 ## [1.1.0] - 2026-12-04
 
 ### Added

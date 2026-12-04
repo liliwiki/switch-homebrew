@@ -13,13 +13,59 @@
 
 ## 快速开始
 
-把仓库克隆到个人 Codex Skills 目录：
+这个 Skill 采用开放的 [Agent Skills](https://agentskills.io) 格式（一个包含 `SKILL.md` 的文件夹），支持该格式的 AI 编程助手都能使用。每个客户端安装一次：
+
+| 客户端 | 安装位置 | 说明 |
+|---|---|---|
+| Codex | `~/.agents/skills/switch-homebrew` | |
+| Gemini CLI | `~/.agents/skills/switch-homebrew` | 也可以用 `~/.gemini/skills/` |
+| Deep Code（DeepSeek 官方文档推荐的命令行工具） | `~/.agents/skills/switch-homebrew` | 也可以用 `~/.deepcode/skills/` |
+| Claude Code（包括 Claude 桌面版的 Code 标签页） | `~/.claude/skills/switch-homebrew` | Claude Code 接入 DeepSeek 的 Anthropic 兼容 API 时同样适用 |
+| Claude 聊天（网页版和桌面版） | 上传 `switch-homebrew.zip` | 在 Claude 的云端沙盒中运行，见下文 |
+| 其他支持 Agent Skills 的客户端 | 参见对应客户端的文档 | 很多也会读取 `~/.agents/skills/` |
+
+不支持 Skill 的聊天应用（例如 Gemini、DeepSeek 的聊天应用）无法加载这个 Skill。想用这些模型，请改用上表中的编程助手。
+
+### Codex、Gemini CLI 与 Deep Code
+
+这几个客户端共用 `~/.agents/skills/`，装一份就够了。
+
+Windows（PowerShell）：
 
 ```powershell
-git clone https://github.com/liliwiki/switch-homebrew.git "$env:USERPROFILE\.codex\skills\switch-homebrew"
+git clone https://github.com/liliwiki/switch-homebrew.git "$HOME\.agents\skills\switch-homebrew"
 ```
 
-安装后重新启动 Codex，或者新建一个任务，让 Codex 重新发现这个 Skill。之后正常描述需求即可，例如：
+macOS / Linux：
+
+```bash
+git clone https://github.com/liliwiki/switch-homebrew.git ~/.agents/skills/switch-homebrew
+```
+
+### Claude Code
+
+Windows（PowerShell）：
+
+```powershell
+git clone https://github.com/liliwiki/switch-homebrew.git "$HOME\.claude\skills\switch-homebrew"
+```
+
+macOS / Linux：
+
+```bash
+git clone https://github.com/liliwiki/switch-homebrew.git ~/.claude/skills/switch-homebrew
+```
+
+### Claude 聊天
+
+1. 从[最新 Release](https://github.com/liliwiki/switch-homebrew/releases/latest) 下载 `switch-homebrew.zip`。请使用这个文件，不要用 GitHub 自动生成的 "Source code" 压缩包：Claude 要求 ZIP 最外层的文件夹必须叫 `switch-homebrew`。
+2. 在 Claude 的技能页面（[claude.ai/customize/skills](https://claude.ai/customize/skills)）上传。
+
+在聊天中，Skill 运行在 Claude 的云端沙盒里。查 API、写代码都正常，但沙盒无法访问你的电脑，所以搭建编译环境时它会一步步指导你自己操作，而不是替你完成。
+
+### 开始使用
+
+安装后新建一个会话，让客户端发现这个 Skill。之后正常描述需求即可，例如：
 
 ```text
 使用 libnx 创建一个 Switch NRO 菜单，并显示系统风格的 A/B 按钮图标。
@@ -92,6 +138,7 @@ switch-homebrew/
 │       ├── LICENSE.txt
 │       └── README.md
 ├── scripts/
+│   ├── package-skill.sh
 │   └── sync-upstream.sh
 └── references/
     ├── libnx/
@@ -105,12 +152,14 @@ switch-homebrew/
 
 ## 更新方式
 
-更新已经安装的副本：
+在每个安装位置拉取最新版本，例如：
 
-```powershell
-Set-Location "$env:USERPROFILE\.codex\skills\switch-homebrew"
-git pull
+```bash
+git -C ~/.agents/skills/switch-homebrew pull
+git -C ~/.claude/skills/switch-homebrew pull
 ```
+
+Claude 聊天需要重新下载新的 `switch-homebrew.zip` 并再次上传。
 
 内置的上游资料只应在明确需要时手动替换。更新 libnx 或 switch-examples 时，需要固定准确的 Release 或提交号、保留许可证信息，并同步修改仓库中所有版本说明。维护者可以运行 `bash scripts/sync-upstream.sh` 自动完成这些步骤（加 `--check` 只检查不修改）：脚本会把内置目录替换为 libnx 最新 Release 标签或 switch-examples 最新提交，更新版本说明和 CHANGELOG，并检查索引中的路径是否仍然存在。
 

@@ -10,3 +10,6 @@ build/
 *.nso
 *.elf
 *.map
+
+# Packaged skill (scripts/package-skill.sh)
+dist/

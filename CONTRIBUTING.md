@@ -13,6 +13,10 @@ Before submitting a change:
 
 When updating bundled dependencies, pin an explicit release or commit and update all version references. `scripts/sync-upstream.sh` does this for the latest libnx release tag and switch-examples commit; review its result before committing.
 
+Keep the skill client-neutral: `SKILL.md` and `references/` must not assume a particular agent (Codex, Claude, Gemini CLI, and so on), and the `SKILL.md` frontmatter must stay within the [Agent Skills specification](https://agentskills.io/specification) (`name` in lowercase letters, digits and hyphens; `description` at most 1,024 characters).
+
+When publishing a release, run `bash scripts/package-skill.sh vX.Y.Z` and attach `dist/switch-homebrew.zip` to the GitHub release (`gh release upload vX.Y.Z dist/switch-homebrew.zip`). Claude app chat users install from that file.
+
 When adding entries to `references/projects-map.md`, link only open-source projects, pin the checked release or commit, state the license, and do not vendor their code. Installers, signature patches, piracy tools, and key-extraction tools are out of scope.
 
 ## Commit Convention

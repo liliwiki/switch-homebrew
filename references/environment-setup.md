@@ -6,6 +6,7 @@ This file tells you what to do; it is not a script. Run the steps yourself, adap
 
 ## Ground Rules
 
+- **Know where you are running.** The environment to set up is the user's own computer. If your commands run somewhere else, such as a chat app's cloud sandbox or a remote container the user will not build in, do not install or verify anything there and do not report the user's environment as ready. Instead, walk the user through the steps below so they can run them on their machine, and ask them for the output of the detection commands.
 - **Detect before installing.** Most failures come from a half-configured existing install, not from a missing one. Never install a second toolchain next to a working one.
 - **Ask before installing large components** (MSYS2, devkitPro packages, the full portlib set, the Atmosphère source tree). Ask where to install them; do not assume a drive or a directory. Respect the user's own conventions if they have stated any.
 - **Use stock devkitPro libnx.** Do not `make install` a libnx fork or branch into `$DEVKITPRO/libnx`: it overwrites the pacman package, and the next `pacman -Syu` silently overwrites it back. If a project truly needs another libnx, install it into a separate staging copy and point that one build at it with `LIBNX` (see **4c**), after telling the user.
