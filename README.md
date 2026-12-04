@@ -65,6 +65,7 @@ The bundled references are intentionally pinned. They do not update automaticall
 - BSD sockets, libcurl, and local wireless
 - System applets, software keyboard, browser, and user selection
 - NFC/Amiibo, system information, battery status, threading, and synchronization
+- Build environment detection, installation, and verification (bundled hello-world build, optional Atmosphère stress test)
 
 ## Button Icon Font
 
@@ -89,12 +90,15 @@ switch-homebrew/
 │       ├── NintendoSwitchButtonIcons.ttf
 │       ├── LICENSE.txt
 │       └── README.md
+├── scripts/
+│   └── sync-upstream.sh
 └── references/
     ├── libnx/
     ├── switch-examples/
     ├── api-index.md
     ├── examples-map.md
-    └── button-icon-font.md
+    ├── button-icon-font.md
+    └── environment-setup.md
 ```
 
 ## Updating

@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Build environment guide (`references/environment-setup.md`): detection, installation on Windows/Linux/macOS, and tiered verification with the bundled hello-world example and an optional Atmosphère build.
+- `scripts/sync-upstream.sh` to sync bundled libnx and switch-examples with upstream.
+
 ## [1.0.0] - 2026-07-20
 
 ### Added

@@ -18,6 +18,7 @@ Before writing code that uses any libnx API, **verify the API signature**. The g
 | `references/api-index.md` | Header file locator — which header for which subsystem |
 | `references/examples-map.md` | Example path locator — which example demonstrates what |
 | `references/button-icon-font.md` | Bundled Switch system button font asset, private-use Unicode glyphs, rendering and licensing guidance |
+| `references/environment-setup.md` | Detecting, installing, and verifying the devkitPro build environment |
 
 **Rule**: When the user asks about a specific subsystem, consult `references/api-index.md`, then read the actual file under `references/libnx/nx/include/switch/` to confirm the API. For usage patterns, consult `references/examples-map.md`, then read the actual bundled example under `references/switch-examples/`. Do not substitute external headers or examples unless the user explicitly requests a different version.
 
@@ -121,6 +122,8 @@ For projects using other graphics backends (framebuffer, OpenGL, deko3d), replac
 ### Required Toolchain
 - **devkitPro** with `devkitA64`: `export DEVKITPRO=/opt/devkitpro` (or equivalent)
 - Additional packages via `dkp-pacman`: `switch-mesa switch-glad switch-glm`, `switch-deko3d`, `switch-sdl2`, `switch-curl`, `switch-opusfile`, etc.
+
+Before the first build on a machine, or when the toolchain, libnx, or a portlib is missing, follow `references/environment-setup.md`: detect what is installed, install only with the user's consent, then verify by building the bundled hello-world example (and, if the user agrees, Atmosphère as a stress test).
 
 ### Makefile Structure
 Every project Makefile includes the Switch build rules and links against libnx:
@@ -430,6 +433,7 @@ psmExit();
 - **Before checking results** → `references/libnx/nx/include/switch/result.h`
 - **Before version-gating features** → `references/libnx/nx/include/switch/runtime/hosversion.h`
 - **Before displaying Switch system button icons** → `references/button-icon-font.md` for the bundled TTF, Unicode glyph workflow, and mapping checks
+- **Before the first build, or when the build environment is missing or broken** → `references/environment-setup.md`
 - **To find the right example** → `references/examples-map.md`
 - **To find the right header** → `references/api-index.md`
 
