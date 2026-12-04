@@ -11,7 +11,9 @@ Before submitting a change:
 5. Do not add credentials, private keys, copyrighted SDK files, or unrelated binaries.
 6. Explain which files changed and how the result was verified.
 
-When updating bundled dependencies, pin an explicit release or commit and update all version references.
+When updating bundled dependencies, pin an explicit release or commit and update all version references. `scripts/sync-upstream.sh` does this for the latest libnx release tag and switch-examples commit; review its result before committing.
+
+When adding entries to `references/projects-map.md`, link only open-source projects, pin the checked release or commit, state the license, and do not vendor their code. Installers, signature patches, piracy tools, and key-extraction tools are out of scope.
 
 ## Commit Convention
 
@@ -28,6 +30,8 @@ Common types are `feat`, `fix`, `docs`, `chore`, and `refactor`. Prefer one of t
 | `skill` | `SKILL.md` behavior or guidance |
 | `readme` | Project overview and installation documentation |
 | `references` | API indexes and reference documentation |
+| `env` | Build environment setup guide |
+| `scripts` | Maintenance scripts such as upstream sync |
 | `libnx` | Bundled libnx updates |
 | `examples` | Bundled switch-examples updates |
 | `font` | Button icon font and mapping guidance |

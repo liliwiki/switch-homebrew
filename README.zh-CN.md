@@ -1,7 +1,7 @@
 # Switch Homebrew Skill
 
-[![AI Skill](https://img.shields.io/badge/AI-Skill-111827)](https://github.com/Lili679280/switch-homebrew)
-[![最新版本](https://img.shields.io/github/v/release/Lili679280/switch-homebrew?display_name=tag&label=release)](https://github.com/Lili679280/switch-homebrew/releases/latest)
+[![AI Skill](https://img.shields.io/badge/AI-Skill-111827)](https://github.com/liliwiki/switch-homebrew)
+[![最新版本](https://img.shields.io/github/v/release/liliwiki/switch-homebrew?display_name=tag&label=release)](https://github.com/liliwiki/switch-homebrew/releases/latest)
 [![libnx](https://img.shields.io/badge/libnx-v4.12.0-2563eb)](https://github.com/switchbrew/libnx/tree/v4.12.0)
 [![许可证：MIT](https://img.shields.io/badge/许可证-MIT-green.svg)](LICENSE)
 
@@ -16,7 +16,7 @@
 把仓库克隆到个人 Codex Skills 目录：
 
 ```powershell
-git clone https://github.com/Lili679280/switch-homebrew.git "$env:USERPROFILE\.codex\skills\switch-homebrew"
+git clone https://github.com/liliwiki/switch-homebrew.git "$env:USERPROFILE\.codex\skills\switch-homebrew"
 ```
 
 安装后重新启动 Codex，或者新建一个任务，让 Codex 重新发现这个 Skill。之后正常描述需求即可，例如：
@@ -112,7 +112,7 @@ Set-Location "$env:USERPROFILE\.codex\skills\switch-homebrew"
 git pull
 ```
 
-内置的上游资料只应在明确需要时手动替换。更新 libnx 或 switch-examples 时，需要固定准确的 Release 或提交号、保留许可证信息，并同步修改仓库中所有版本说明。
+内置的上游资料只应在明确需要时手动替换。更新 libnx 或 switch-examples 时，需要固定准确的 Release 或提交号、保留许可证信息，并同步修改仓库中所有版本说明。维护者可以运行 `bash scripts/sync-upstream.sh` 自动完成这些步骤（加 `--check` 只检查不修改）：脚本会把内置目录替换为 libnx 最新 Release 标签或 switch-examples 最新提交，更新版本说明和 CHANGELOG，并检查索引中的路径是否仍然存在。
 
 ## 参与贡献
 

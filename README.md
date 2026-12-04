@@ -1,7 +1,7 @@
 # Switch Homebrew Skill
 
-[![AI Skill](https://img.shields.io/badge/AI-Skill-111827)](https://github.com/Lili679280/switch-homebrew)
-[![Latest Release](https://img.shields.io/github/v/release/Lili679280/switch-homebrew?display_name=tag&label=release)](https://github.com/Lili679280/switch-homebrew/releases/latest)
+[![AI Skill](https://img.shields.io/badge/AI-Skill-111827)](https://github.com/liliwiki/switch-homebrew)
+[![Latest Release](https://img.shields.io/github/v/release/liliwiki/switch-homebrew?display_name=tag&label=release)](https://github.com/liliwiki/switch-homebrew/releases/latest)
 [![libnx](https://img.shields.io/badge/libnx-v4.12.0-2563eb)](https://github.com/switchbrew/libnx/tree/v4.12.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -16,7 +16,7 @@ A self-contained AI skill for Nintendo Switch homebrew development with libnx an
 Clone the repository into your personal Codex skills directory:
 
 ```powershell
-git clone https://github.com/Lili679280/switch-homebrew.git "$env:USERPROFILE\.codex\skills\switch-homebrew"
+git clone https://github.com/liliwiki/switch-homebrew.git "$env:USERPROFILE\.codex\skills\switch-homebrew"
 ```
 
 Restart Codex or start a new task so the skill can be discovered. Then ask for Switch homebrew work normally, for example:
@@ -112,7 +112,7 @@ Set-Location "$env:USERPROFILE\.codex\skills\switch-homebrew"
 git pull
 ```
 
-Bundled upstream material should only be replaced deliberately. When updating libnx or switch-examples, pin the exact release or commit, retain its license information, and update every version reference in the repository.
+Bundled upstream material should only be replaced deliberately. When updating libnx or switch-examples, pin the exact release or commit, retain its license information, and update every version reference in the repository. Maintainers can run `bash scripts/sync-upstream.sh` (or `--check` to only report) to do this automatically: it replaces the bundled tree with the latest libnx release tag or switch-examples commit, updates the version references and CHANGELOG, and checks that the index paths still exist.
 
 ## Contributing
 
