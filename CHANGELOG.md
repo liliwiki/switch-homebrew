@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Build environment guide (`references/environment-setup.md`): detection, installation on Windows/Linux/macOS, and tiered verification with the bundled hello-world example and an optional Atmosphère build.
 - `scripts/sync-upstream.sh` to sync bundled libnx and switch-examples with upstream.
+- Projects map (`references/projects-map.md`): pinned links to open-source sysmodules, mitm services, Ultrahand/libultrahand overlays, full applications, and UI frameworks, with license notes and the files worth reading.
 
 ## [1.0.0] - 2026-07-20
 

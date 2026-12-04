@@ -65,6 +65,7 @@ Switch 自制程序 API 很容易记错，而且在线资料未必与项目使�
 - BSD Socket、libcurl 与本地无线通信
 - 系统 Applet、软键盘、浏览器与用户选择器
 - NFC/Amiibo、系统信息、电池状态、线程与同步
+- 经典开源项目的架构参考：sysmodule、mitm 服务、Ultrahand 覆盖层与完整应用（只提供链接，不内置代码）
 - 编译环境的检测、安装与验证（编译内置 hello-world，可选用大气层做压力测试）
 
 ## 按钮图标字体
@@ -98,7 +99,8 @@ switch-homebrew/
     ├── api-index.md
     ├── examples-map.md
     ├── button-icon-font.md
-    └── environment-setup.md
+    ├── environment-setup.md
+    └── projects-map.md
 ```
 
 ## 更新方式

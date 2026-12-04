@@ -19,6 +19,7 @@ Before writing code that uses any libnx API, **verify the API signature**. The g
 | `references/examples-map.md` | Example path locator — which example demonstrates what |
 | `references/button-icon-font.md` | Bundled Switch system button font asset, private-use Unicode glyphs, rendering and licensing guidance |
 | `references/environment-setup.md` | Detecting, installing, and verifying the devkitPro build environment |
+| `references/projects-map.md` | External open-source projects (not bundled) for sysmodule, mitm, overlay, and full-app architecture |
 
 **Rule**: When the user asks about a specific subsystem, consult `references/api-index.md`, then read the actual file under `references/libnx/nx/include/switch/` to confirm the API. For usage patterns, consult `references/examples-map.md`, then read the actual bundled example under `references/switch-examples/`. Do not substitute external headers or examples unless the user explicitly requests a different version.
 
@@ -434,6 +435,7 @@ psmExit();
 - **Before version-gating features** → `references/libnx/nx/include/switch/runtime/hosversion.h`
 - **Before displaying Switch system button icons** → `references/button-icon-font.md` for the bundled TTF, Unicode glyph workflow, and mapping checks
 - **Before the first build, or when the build environment is missing or broken** → `references/environment-setup.md`
+- **Before designing a sysmodule, mitm service, overlay, or multi-screen app** → `references/projects-map.md` for real projects to study (structure only; verify APIs against the bundled headers and respect their licenses)
 - **To find the right example** → `references/examples-map.md`
 - **To find the right header** → `references/api-index.md`
 
